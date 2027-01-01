@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TipJar Privat — Tip tanpa membuka riwayat keuanganmu</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a33; --panel2:#0f1730; --line:#26335e;
+    --text:#eef2ff; --muted:#a7b3d9; --accent:#ffd166; --green:#3ddc97;
+    --red:#ff7a90; --blue:#6ea8ff; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d2c5e 0%,var(--bg) 55%);color:var(--text);line-height:1.55}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:22px;letter-spacing:.2px}
+  .logo span{color:var(--accent)}
+  .badge{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);font-size:13px}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.12;margin:38px 0 14px;max-width:820px}
+  h1 em{color:var(--accent);font-style:normal}
+  .sub{color:var(--muted);font-size:18px;max-width:760px;margin:0 0 8px}
+  .en{color:#7f8cbd;font-size:14px;margin:0 0 30px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h2{margin:0 0 6px;font-size:20px}
+  .card p{color:var(--muted);margin:0 0 16px}
+  label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+  input{width:100%;background:#0a1126;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px;font-size:16px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  button{cursor:pointer;border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700}
+  .primary{background:var(--accent);color:#1a1400}
+  .ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .steps{display:flex;gap:8px;margin:6px 0 18px;flex-wrap:wrap}
+  .step{flex:1;min-width:130px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted)}
+  .step b{display:block;color:var(--text);font-size:14px}
+  .step.active{border-color:var(--accent);background:rgba(255,209,102,.08)}
+  .step.done{border-color:var(--green)}
+  .ledger{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:#0a1126;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:150px;white-space:pre-wrap;word-break:break-word}
+  .pub{color:var(--red)} .priv{color:var(--green)} .dim{color:#7f8cbd}
+  .toggle{display:flex;gap:8px;margin-bottom:14px}
+  .toggle button{flex:1;background:#0a1126;color:var(--muted);border:1px solid var(--line)}
+  .toggle button.on{color:#1a1400;background:var(--accent);border-color:var(--accent)}
+  ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+  li{margin:7px 0}
+  li b{color:var(--text)}
+  .warn{border-left:4px solid var(--accent);background:rgba(255,209,102,.07);padding:14px 16px;border-radius:0 12px 12px 0;color:var(--muted)}
+  .warn b{color:var(--text)}
+  section{margin-top:18px}
+  footer{margin-top:36px;color:#7f8cbd;font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+  .qr{width:132px;height:132px;border-radius:14px;background:
+    conic-gradient(from 90deg,#fff 25%,#111 0 50%,#fff 0 75%,#111 0) 0 0/26px 26px;
+    border:8px solid #fff;margin:4px 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">TipJar <span>Privat</span></div>
+    <div class="badge">Demo simulasi · tanpa dana asli · tanpa wallet</div>
+  </header>
+
+  <h1>Terima tip &amp; bayaran jasa, <em>tanpa membuka riwayat keuanganmu</em> ke semua orang.</h1>
+  <p class="sub">Pekerja jasa dan freelancer yang dibayar onchain membuat saldo, pengirim, dan riwayatnya bisa dilihat siapa pun yang tahu alamat wallet-nya. TipJar Privat menunjukkan cara pembayaran lewat <b>shielded pool</b> memutus rantai pengamatan itu — dan batas jujurnya.</p>
+  <p class="en">EN: Receive tips and service payments without exposing your full financial history. A shielded-pool payment demo — honest about what stays public.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1 · Buat link tip kamu</h2>
+      <p>Pengirim membuka link/QR ini. Ia tidak perlu tahu alamat tabunganmu.</p>
+      <div class="qr" aria-hidden="true"></div>
+      <label for="name">Nama tampilan penerima</label>
+      <input id="name" value="Rani — desainer lepas">
+      <label for="amount">Jumlah tip (simulasi, USDT)</label>
+      <input id="amount" type="number" value="25" min="1" max="10000">
+      <label>Link tip</label>
+      <input id="link" readonly value="tipjar.privat/rani-desainer">
+      <div class="row">
+        <button class="primary" id="start">Mulai simulasi pembayaran</button>
+        <button class="ghost" id="reset">Ulangi</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Alur pembayaran</h2>
+      <p>Tiga tahap. Perhatikan tahap mana yang terlihat publik.</p>
+      <div class="steps">
+        <div class="step" id="s1"><b>Deposit</b>publik</div>
+        <div class="step" id="s2"><b>Transfer di pool</b>privat</div>
+        <div class="step" id="s3"><b>Withdraw</b>publik</div>
+      </div>
+      <div class="toggle">
+        <button id="viewPublic" class="on">👀 Yang publik lihat</button>
+        <button id="viewPrivate">🔒 Yang pihak terlibat lihat</button>
+      </div>
+      <div class="ledger" id="ledger"><span class="dim">Belum ada transaksi. Tekan “Mulai simulasi pembayaran”.</span></div>
+      <div class="row">
+        <button class="primary" id="next" disabled>Tahap berikutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Kenapa ini penting</h2>
+      <ul>
+        <li><b>Alamat = riwayat terbuka.</b> Sekali alamatmu tersebar, siapa pun bisa menelusuri semua pemasukanmu selamanya.</li>
+        <li><b>Shielded pool memutus kaitan.</b> Di dalam pool, transfer hanya terlihat oleh pengirim dan penerima.</li>
+        <li><b>Cocok untuk pekerja jasa:</b> ojol, desainer, penulis, teknisi — dibayar tanpa memamerkan saldo ke klien berikutnya.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Checklist privasi penerima tip</h2>
+      <ul>
+        <li>Jangan pakai alamat yang sama untuk publik dan tabungan.</li>
+        <li>Hindari withdraw dengan jumlah persis sama seperti deposit, dan jangan langsung — beri jeda waktu.</li>
+        <li>Jangan umumkan jumlah tip yang kamu terima di media sosial.</li>
+        <li>Pakai link tip terpisah per klien besar, supaya pola tidak mudah ditebak.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="warn">
+    <b>Batas jujurnya:</b> deposit dan withdraw tetap publik — jumlah dan waktunya terlihat. Jadi ini <b>privasi, bukan anonimitas penuh</b>. Kalau jumlah deposit dan withdraw sama persis dan berdekatan waktunya, pengamat masih bisa menebak kaitannya. Demo ini sengaja menunjukkan itu, karena memahami batasnya adalah bagian dari memakai privasi dengan benar.
+  </section>
+
+  <footer>
+    TipJar Privat — konsep demo untuk track AnomaPay “Onchain Privacy Made Easy”, BNB Chain Privacy Hackathon.
+    Ini simulasi edukasi: tidak ada transaksi, wallet, atau dana asli yang terlibat.
+  </footer>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  let stage = 0, view = 'public';
+  const nameEl = $('name'), amtEl = $('amount');
+
+  function lines(){
+    const amt = Number(amtEl.value || 0).toLocaleString('id-ID');
+    const who = nameEl.value.trim() || 'Penerima';
+    const pub = [
+      `<span class="pub">[publik]</span> 0xPengirim…9f3 → shielded pool : ${amt} USDT\n<span class="dim">         siapa pun bisa lihat: pengirim, jumlah, waktu</span>`,
+      `<span class="priv">[privat]</span> transfer di dalam pool — tidak ada catatan publik\n<span class="dim">         publik hanya tahu: pool bertambah, lalu berkurang</span>`,
+      `<span class="pub">[publik]</span> shielded pool → 0xTabungan…7a1 : ${amt} USDT\n<span class="dim">         ⚠ jumlah &amp; waktu sama persis dengan deposit = mudah ditebak</span>`
+    ];
+    const priv = [
+      `<span class="pub">[deposit]</span> kamu menyetor ${amt} USDT ke pool\n<span class="dim">         langkah ini publik, seperti mengisi dompet tertutup</span>`,
+      `<span class="priv">[transfer]</span> ${amt} USDT → ${who}\n<span class="dim">         hanya kamu &amp; penerima yang melihat ini</span>`,
+      `<span class="priv">[diterima]</span> ${who} menerima ${amt} USDT\n<span class="dim">         penerima withdraw ke alamat tabungannya kapan pun ia mau</span>`
+    ];
+    return view === 'public' ? pub : priv;
+  }
+  function render(){
+    [1,2,3].forEach(i=>{
+      const el = $('s'+i);
+      el.className = 'step' + (i < stage ? ' done' : i === stage ? ' active' : '');
+    });
+    $('ledger').innerHTML = stage === 0
+      ? '<span class="dim">Belum ada transaksi. Tekan “Mulai simulasi pembayaran”.</span>'
+      : lines().slice(0, stage).join('\n\n');
+    $('next').disabled = stage === 0 || stage >= 3;
+    $('next').textContent = stage >= 3 ? 'Selesai ✓' : 'Tahap berikutnya →';
+    $('viewPublic').className = view === 'public' ? 'on' : '';
+    $('viewPrivate').className = view === 'private' ? 'on' : '';
+    const slug = (nameEl.value.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'penerima');
+    $('link').value = 'tipjar.privat/' + slug;
+  }
+  $('start').onclick = () => { stage = 1; render(); };
+  $('next').onclick = () => { if (stage < 3) stage++; render(); };
+  $('reset').onclick = () => { stage = 0; render(); };
+  $('viewPublic').onclick = () => { view = 'public'; render(); };
+  $('viewPrivate').onclick = () => { view = 'private'; render(); };
+  nameEl.oninput = render; amtEl.oninput = render;
+  render();
+</script>
+</body>
+</html>
